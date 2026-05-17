@@ -1,0 +1,62 @@
+{
+  "theme": {
+    "PHPNamespace": "Bonnix\\Bonnix",
+    "slug": "bonnix",
+    "name": "Bonnix",
+    "theme_uri": "https://github.com/bonnix/bonnix/",
+    "author": "Bonnix",
+    "author_uri": "https://bonnix.com/",
+    "description": "Bonnix",
+    "version": "1.0.0",
+    "themeType": "classic",
+    "enableBlocks": false
+  },
+  "dev": {
+    "admin": {
+      "user": "admin",
+      "password": "password"
+    },
+    "browserSync": {
+      "live": true,
+      "proxyURL": "wprig.test:8888",
+      "bypassPort": "8181",
+      "https": false,
+      "keyPath": "",
+      "certPath": "",
+      "devPort": 3000
+    },
+    "styles": {
+      "stage": 3,
+      "autoprefixer": {
+        "grid": false
+      },
+      "preload": ["_custom-media.css"],
+      "features": {
+        "mobile-nav-type": "modern"
+      }
+    },
+    "debug": {
+      "styles": false,
+      "scripts": false,
+      "phpcs": true
+    }
+  },
+  "child": {
+    "enabled": false,
+    "parentSlug": ""
+  },
+  "export": {
+    "compress": true,
+    "generatePotFile": true,
+    "includeWpCli": false,
+    "filesToCopy": [
+      "LICENSE",
+      "readme.txt",
+      "screenshot.png",
+      "assets/css/vendor/**/*.css",
+      "assets/js/vendor/**/*.js",
+      "assets/svg/*.svg",
+      "inc/EZ_Customizer/themeCustomizeSettings.json"
+    ]
+  }
+}
