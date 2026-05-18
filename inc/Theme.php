@@ -61,7 +61,7 @@ class Theme {
 				);
 			}
 
-			$this->components[ $component->get_slug() ] = $component;
+			$this->components[ $component->get_slug()] = $component;
 		}
 
 		// Instantiate the template tags instance for all theme templating components.
@@ -136,27 +136,38 @@ class Theme {
 	 *
 	 * @return array List of theme components to use by default.
 	 */
-	protected function get_default_components(): array {
+	protected function get_default_components() {
 		$components = array(
-			new Localization\Component(),
-			new Base_Support\Component(),
-			new Editor\Component(),
-			new Accessibility\Component(),
-			new Image_Sizes\Component(),
-			new PWA\Component(),
-			new Comments\Component(),
-			new Nav_Menus\Component(),
+			// CHILDIFY: removed Localization\Component
+			// CHILDIFY: removed Base_Support\Component
+			// CHILDIFY: removed Editor\Component
+			// CHILDIFY: removed Accessibility\Component
+			// CHILDIFY: removed Image_Sizes\Component
+			// CHILDIFY: removed PWA\Component
+			// CHILDIFY: removed Comments\Component
+			// CHILDIFY: removed Nav_Menus\Component
 			new Sidebars\Component(),
-			new Custom_Background\Component(),
-			new Custom_Header\Component(),
-			new Custom_Logo\Component(),
-			new Post_Thumbnails\Component(),
-			new EZ_Customizer\Component(),
-			new Fonts\Component(),
+			// CHILDIFY: removed Custom_Background\Component
+			// CHILDIFY: removed Custom_Header\Component
+			// CHILDIFY: removed Custom_Logo\Component
+			// CHILDIFY: removed Post_Thumbnails\Component
+			// CHILDIFY: removed EZ_Customizer\Component
+			// CHILDIFY: removed Fonts\Component
 			new Styles\Component(),
 			new Scripts\Component(),
-			new Excerpts\Component(),
-			new Options\Component(),
+			// CHILDIFY: removed Excerpts\Component
+			// CHILDIFY: removed Options\Component
+			new Michi_Updater\Component(),
+			new Michi_ACF_Config\Component(),
+			new Michi_Post_Types\Component(),
+			new Michi_Dealer_Locator\Component(),
+			new Michi_CLI\Component(),
+			new Michi_Child_Styles\Component(),
+			new Michi_Categories\Component(),
+			new Michi_Slider\Component(),
+			new Michi_Product_Grid\Component(),
+			new Michi_Beaver_Builder\Component(),
+			new Michi_Media\Component(),
 		);
 
 		if ( defined( 'JETPACK__VERSION' ) ) {

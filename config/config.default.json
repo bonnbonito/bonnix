@@ -30,7 +30,9 @@
       "autoprefixer": {
         "grid": false
       },
-      "preload": ["_custom-media.css"],
+      "preload": [
+        "_custom-media.css"
+      ],
       "features": {
         "mobile-nav-type": "modern"
       }
@@ -42,8 +44,8 @@
     }
   },
   "child": {
-    "enabled": false,
-    "parentSlug": ""
+    "enabled": true,
+    "parentSlug": "bb-theme"
   },
   "export": {
     "compress": true,
@@ -56,7 +58,8 @@
       "assets/css/vendor/**/*.css",
       "assets/js/vendor/**/*.js",
       "assets/svg/*.svg",
-      "inc/EZ_Customizer/themeCustomizeSettings.json"
+      "inc/EZ_Customizer/themeCustomizeSettings.json",
+      "style.css"
     ]
   }
 }

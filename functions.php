@@ -28,16 +28,16 @@ define( 'WP_RIG_MINIMUM_PHP_VERSION', '8.0' );
 
 // Bail if requirements are not met.
 if ( version_compare( $GLOBALS['wp_version'], WP_RIG_MINIMUM_WP_VERSION, '<' ) || version_compare( phpversion(), WP_RIG_MINIMUM_PHP_VERSION, '<' ) ) {
-	require get_template_directory() . '/inc/back-compat.php';
+	require get_stylesheet_directory() . '/inc/back-compat.php';
 	return;
 }
 
 // Include WordPress shims.
-require get_template_directory() . '/inc/wordpress-shims.php';
+require get_stylesheet_directory() . '/inc/wordpress-shims.php';
 
 // Setup autoloader (via Composer or custom).
-if ( file_exists( get_template_directory() . '/vendor/autoload.php' ) ) {
-	require get_template_directory() . '/vendor/autoload.php';
+if ( file_exists( get_stylesheet_directory() . '/vendor/autoload.php' ) ) {
+	require get_stylesheet_directory() . '/vendor/autoload.php';
 } else {
 	/**
 	 * Custom autoloader function for theme classes.
@@ -56,7 +56,7 @@ if ( file_exists( get_template_directory() . '/vendor/autoload.php' ) ) {
 
 		$parts = explode( '\\', substr( $class_name, strlen( $namespace . '\\' ) ) );
 
-		$path = get_template_directory() . '/inc';
+		$path = get_stylesheet_directory() . '/inc';
 		foreach ( $parts as $part ) {
 			$path .= '/' . $part;
 		}
@@ -74,12 +74,12 @@ if ( file_exists( get_template_directory() . '/vendor/autoload.php' ) ) {
 }
 
 // Load the `wp_rig()` entry point function.
-require get_template_directory() . '/inc/functions.php';
+require get_stylesheet_directory() . '/inc/functions.php';
 
 // @wp-cli:start
 // Add custom WP CLI commands.
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
-	$wp_cli_commands = get_template_directory() . '/wp-cli/wp-rig-commands.php';
+	$wp_cli_commands = get_stylesheet_directory() . '/wp-cli/wp-rig-commands.php';
 	if ( file_exists( $wp_cli_commands ) ) {
 		require_once $wp_cli_commands;
 	}
@@ -94,7 +94,7 @@ call_user_func( 'WP_Rig\WP_Rig\wp_rig' );
  * Load development-only helpers (LiveReload for dev proxy).
  * This file resides under optional/ and is not bundled for production.
  */
-$__wprig_dev_helpers = get_template_directory() . '/optional/dev/dev-proxy-livereload.php';
+$__wprig_dev_helpers = get_stylesheet_directory() . '/optional/dev/dev-proxy-livereload.php';
 if ( file_exists( $__wprig_dev_helpers ) ) {
 	require_once $__wprig_dev_helpers;
 }
